@@ -1,0 +1,818 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #fff7f0;
+    color: #684653;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* ================= COVER DENGAN ANIMASI FADE-OUT ================= */
+#cover {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#cover.fade-out {
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+}
+
+.cover-slideshow {
+    position: absolute;
+    inset: 0;
+}
+
+.cover-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.cover-slide.active {
+    opacity: 1;
+}
+
+.cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(45, 25, 35, 0.55);
+}
+
+.cover-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.cover-content h1 {
+    font-size: 48px;
+    font-weight: normal;
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+
+.cover-content h1 span,
+#hero h1 span {
+    font-style: italic;
+    color: #ffd1e0;
+}
+
+.cover-line {
+    width: 60px;
+    height: 1px;
+    background: #ffd1e0;
+    margin: 0 auto 15px;
+}
+
+.cover-date {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.guest-label {
+    font-size: 12px;
+    margin-bottom: 6px;
+    opacity: 0.95;
+}
+
+.cover-content h3 {
+    font-size: 20px;
+    margin-bottom: 25px;
+    font-weight: normal;
+}
+
+.cover-content button {
+    border: 1px solid white;
+    background: #c66f91;
+    color: white;
+    padding: 13px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: transform 0.1s ease, background 0.3s ease, filter 0.3s ease;
+}
+
+.cover-content button:hover {
+    background: #d98da9;
+    filter: brightness(1.05);
+}
+
+.cover-content button:active {
+    transform: scale(0.95);
+}
+
+/* ================= HALAMAN UTAMA ================= */
+.hidden {
+    display: none;
+}
+
+#invitation {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* ================= HERO SECTION & SLIDESHOW ================= */
+#hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: #684653;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(45, 25, 35, 0.55);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 30px 20px;
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #ffffff;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.hero-content h1 {
+    color: #ffffff;
+    font-weight: normal;
+    font-size: 48px;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.hero-date {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.hero-ornament {
+    color: #d77f9e;
+    font-size: 18px;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.hero-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #ffffff;
+    max-width: 480px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* ================= SECTION UMUM ================= */
+.section {
+    width: 100%;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.section h2 {
+    font-weight: normal;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.section p,
+.opening p,
+.closing p,
+.gift-desc {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.small-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #c66f91;
+    margin-bottom: 18px;
+}
+
+/* ================= PEMBUKA ================= */
+.opening {
+    background: #fbdde7;
+}
+
+/* ================= MEMPELAI ================= */
+.couple {
+    background: #fff0f5;
+}
+
+.couple-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 24px;
+    max-width: 820px;
+    margin: 20px auto 0;
+}
+
+.couple-card {
+    flex: 1;
+    max-width: 320px;
+    min-width: 0;
+    padding: 20px;
+    background: #fffafb;
+    border: 1px solid #f0bfd0;
+    border-radius: 12px;
+}
+
+.couple-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 160px 160px 10px 10px;
+    margin-bottom: 18px;
+    display: block;
+}
+
+.couple-card h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.parent-label {
+    color: #9d6278;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.parent-name {
+    color: #684653;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.and-symbol {
+    font-size: 40px;
+    color: #d77f9e;
+    font-style: italic;
+    flex-shrink: 0;
+}
+
+/* ================= GALERI FOTO (2 KOLOM + LANDSCAPE ATAS & BAWAH) ================= */
+.gallery {
+    background: #fff7f0;
+    padding: 80px 16px;
+    text-align: center;
+}
+
+.gallery h2 {
+    margin-bottom: 10px;
+}
+
+.gallery-description {
+    color: #9d6278;
+    margin-bottom: 30px;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom untuk foto tengah */
+    gap: 12px;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.gallery-container .g-item {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-container .g-item:hover {
+    transform: scale(1.02);
+}
+
+/* Foto landscape di paling atas (membentang 2 kolom penuh) */
+.g-top {
+    grid-column: span 2;
+    height: 380px;
+    object-position: center !important;
+}
+
+/* Foto landscape di paling bawah (membentang 2 kolom penuh) */
+.g-bottom {
+    grid-column: span 2;
+    height: 380px;
+    object-position: center !important;
+}
+
+/* Penyesuaian khusus foto cowok sendiri agar posisi wajah naik ke atas */
+.g-cowok {
+    object-position: top 20% center !important;
+}
+
+/* ================= DETAIL ACARA ================= */
+.event {
+    background: #fff0f5;
+}
+
+.event-card {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 35px 20px;
+    background: #fffafb;
+    border: 1px solid #f0bfd0;
+    border-radius: 12px;
+}
+
+.event-item h3 {
+    font-size: 23px;
+    font-weight: normal;
+    margin-bottom: 12px;
+    color: #c66f91;
+}
+
+.event-item p {
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+.event-divider {
+    width: 60px;
+    height: 1px;
+    background: #f0bfd0;
+    margin: 20px auto;
+}
+
+/* ================= LOKASI ================= */
+.location {
+    background: #fff7f0;
+}
+
+.location h2 {
+    max-width: 650px;
+    margin: 0 auto 18px;
+    line-height: 1.4;
+    font-size: 28px;
+}
+
+.location-link {
+    color: #684653;
+    text-decoration: none;
+    border-bottom: 2px dashed #c66f91;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.location-link:hover {
+    color: #c66f91;
+    border-bottom-color: #684653;
+}
+
+.location-link:active {
+    transform: scale(0.98);
+}
+
+.btn-maps {
+    display: inline-block;
+    margin-top: 22px;
+    background: #c66f91;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(198, 111, 145, 0.3);
+    transition: background 0.3s ease, transform 0.1s ease, filter 0.3s ease;
+}
+
+.btn-maps:hover {
+    background: #d98da9;
+    filter: brightness(1.05);
+}
+
+.btn-maps:active {
+    transform: scale(0.95);
+}
+
+.location-decoration {
+    margin-top: 30px;
+    font-size: 24px;
+    font-style: italic;
+    color: #c66f91;
+}
+
+/* ================= UCAPAN ================= */
+.wishes-section {
+    background: #fbdde7;
+}
+
+.wishes-description {
+    color: #9d6278;
+    margin-bottom: 30px;
+}
+
+.wish-form {
+    max-width: 550px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.wish-form input,
+.wish-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #edb3c8;
+    background: white;
+    color: #684653;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    border-radius: 6px;
+}
+
+.wish-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.wish-form button {
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: #c66f91;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s ease, filter 0.3s ease;
+}
+
+.wish-form button:hover {
+    background: #d98da9;
+    filter: brightness(1.05);
+}
+
+.wish-form button:active {
+    transform: scale(0.95);
+}
+
+#wishStatus {
+    font-size: 13px;
+    color: #9d6278;
+    margin-top: 12px;
+    font-style: italic;
+}
+
+.wishes-list {
+    max-width: 600px;
+    margin: 40px auto 0;
+    text-align: left;
+}
+
+.wish-card {
+    background: #fffafb;
+    border: 1px solid #f0bfd0;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.wish-card h4 {
+    font-size: 16px;
+    color: #c66f91;
+    margin-bottom: 6px;
+}
+
+.wish-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.wish-card small {
+    display: block;
+    color: #b58296;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+/* ================= HADIAH & NOMOR REKENING ================= */
+.gift {
+    background: #fff0f5;
+}
+
+.shipping {
+    background: #fff7f0;
+}
+
+.gift-desc {
+    color: #8c6876;
+    margin-bottom: 30px;
+}
+
+.gift-card {
+    max-width: 520px;
+    background: #fffafb;
+    border: 1px solid #f0bfd0;
+    border-radius: 16px;
+    padding: 28px 20px;
+    margin: 22px auto;
+}
+
+.bank-name {
+    color: #c66f91;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 16px;
+}
+
+.rekening-name {
+    font-size: 13px;
+    color: #a18490;
+    margin-top: 14px;
+}
+
+.rekening-number {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #684653;
+    margin: 8px 0;
+}
+
+.gift-card h4 {
+    color: #684653;
+    font-weight: normal;
+    margin: 6px 0 18px;
+}
+
+#alamatHadiah {
+    font-size: 15px;
+    font-weight: bold;
+    color: #684653;
+    margin: 10px 0 18px;
+    line-height: 1.6;
+    word-break: break-all;
+    overflow-wrap: break-word;
+}
+
+.gift-card button {
+    background: #c66f91;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 11px 26px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease, transform 0.1s ease, filter 0.3s ease;
+}
+
+.gift-card button:hover {
+    background: #d98da9;
+    filter: brightness(1.05);
+}
+
+.gift-card button:active {
+    transform: scale(0.95);
+}
+
+/* ================= PENUTUP ================= */
+.closing {
+    background: #fbdde7;
+}
+
+.closing-names {
+    color: #c66f91;
+    margin-top: 20px;
+    font-size: 32px;
+}
+
+/* ================= TOMBOL MUSIK ================= */
+.music-disc {
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    border-radius: 50%;
+    background: #d98ca5;
+    border: 3px solid #f5d6df;
+    color: white;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.1s ease;
+}
+
+.music-disc:active {
+    transform: scale(0.92);
+}
+
+.music-disc.playing {
+    animation: spinMusic 3s linear infinite;
+}
+
+@keyframes spinMusic {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ================= RESPONSIF KHUSUS HP ================= */
+@media (max-width: 600px) {
+    .section {
+        padding: 60px 16px;
+    }
+
+    .cover-content h1,
+    .hero-content h1 {
+        font-size: 40px !important;
+    }
+
+    .cover-content h3 {
+        font-size: 18px;
+    }
+
+    .section h2 {
+        font-size: 26px;
+    }
+
+    .section p,
+    .opening p,
+    .closing p,
+    .gift-desc {
+        font-size: 15px;
+    }
+
+    /* Kartu Mempelai Sejajar di HP */
+    .couple-container {
+        gap: 10px;
+    }
+
+    .couple-card {
+        padding: 12px;
+    }
+
+    .couple-card img {
+        height: 170px;
+        margin-bottom: 12px;
+    }
+
+    .couple-card h2 {
+        font-size: 18px;
+    }
+
+    .parent-label {
+        font-size: 11px;
+    }
+
+    .parent-name {
+        font-size: 12px;
+    }
+
+    .and-symbol {
+        font-size: 26px;
+    }
+
+    /* Penyesuaian Galeri di HP */
+    .gallery-container {
+        gap: 8px;
+    }
+
+    .gallery-container .g-item {
+        height: 250px;
+    }
+
+    .g-top,
+    .g-bottom {
+        height: 220px;
+    }
+
+    /* Lokasi & Kartu di HP */
+    .location h2 {
+        font-size: 22px;
+    }
+
+    .event-card,
+    .gift-card {
+        padding: 25px 16px;
+    }
+
+    .rekening-number {
+        font-size: 19px;
+    }
+
+    .music-disc {
+        right: 15px;
+        bottom: 15px;
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+}
